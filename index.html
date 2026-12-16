@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>졸업 축하 카드 만들기</title>
-<meta name="claude:search" content="A Korean graduation e-card maker. Write a recipient, message and sender, pick one of three card styles or an uploaded photo as the background, choose a picture that pops out of the gift box from drawn illustrations or uploaded photos, pick a short tune, then make a short link to send by messenger. The recipient sees fireworks, confetti and 졸업 축하해 appearing letter by letter, then taps a gift box that bursts into gold dust, reveals the handwritten message and plays music. Similar to a digital greeting card or e-card generator.">
+<meta name="claude:search" content="A Korean graduation e-card maker. Write a recipient, message and sender, add photos by pasting Google Drive share links, pick one of three card styles or a photo shown in a gold frame, choose a picture that pops out of the gift box from drawn illustrations or photos, pick a short tune, then make a short link to send by messenger. Recipients see only their card, with no button to make their own. The recipient sees fireworks, confetti and 졸업 축하해 appearing letter by letter, then taps a gift box that bursts into gold dust, reveals the handwritten message and plays music. Similar to a digital greeting card or e-card generator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ textarea{min-height:150px;resize:vertical;font:23px/1.4 var(--pen)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .count{font-size:13px;color:#bfb08a;text-align:right}
 fieldset{border:0;padding:0;display:grid;gap:10px}
-.sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px 8px}
 .sw input,.seg input{position:absolute;opacity:0}
 .sw{position:relative;display:grid;gap:6px;text-align:center;font-size:14px;cursor:pointer}
 .sw .th{display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;background:var(--bg);border:2px solid transparent;font:clamp(20px,5.5vw,28px)/1 var(--pen);color:var(--t2);text-shadow:0 0 10px var(--glow)}
@@ -55,16 +55,17 @@ fieldset{border:0;padding:0;display:grid;gap:10px}
 #out input{flex:1;font-size:14px;padding:10px 12px}
 #out .btn{min-height:44px;padding:0 16px}
 .note{font-size:13px;color:#bfb08a}
-.sw .th.ph{background:rgba(255,255,255,.06) center/cover no-repeat;border:2px dashed rgba(241,199,91,.5);color:#f3e3b4;text-shadow:none;font:13px/1.3 "Gowun Dodum",sans-serif}
-.sw .th.ph.has{border-style:solid;font-size:0}
-.sw input:checked+.th.ph{border-color:var(--gold)}
-.chg{justify-self:end;background:none;border:0;color:#f3e3b4;text-decoration:underline;min-height:36px;cursor:pointer;font-size:14px}
+.sw .th.pp{background:#0b2318;padding:3px;overflow:hidden}
+.sw .th img,.pk .th img{width:100%;height:100%;object-fit:contain}
+.gd{display:flex;gap:8px}
+.gd input{flex:1;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(241,199,91,.35);background:var(--cream);color:#173a2a}
+.gd .btn{min-height:48px;padding:0 18px}
+#lib:empty{display:none}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:12px 10px}
 .pk{position:relative;cursor:pointer;text-align:center}
 .pk input{position:absolute;opacity:0}
 .pk .th{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.07);border:2px solid transparent;overflow:hidden;font-size:14px;line-height:1.3;color:#f3e3b4}
 .pk .th svg{width:100%;height:100%;padding:6px}
-.pk .th img{width:100%;height:100%;object-fit:cover}
 .pk small{display:block;margin-top:4px;font-size:13px;color:#d9ccaa}
 .pk input:checked+.th{border-color:var(--gold);box-shadow:0 0 0 3px rgba(241,199,91,.3)}
 .pk input:focus-visible+.th{outline:3px solid var(--gold);outline-offset:2px}
@@ -85,21 +86,15 @@ fieldset{border:0;padding:0;display:grid;gap:10px}
 </div>
 <label class="f"><span>메시지</span><textarea id="msg" maxlength="300">졸업을 진심으로 축하해! 매일 아침 묵묵히 걸어온 시간들이 오늘 이렇게 반짝이는구나.
 이제 펼쳐질 새로운 길에서도 지금처럼 너답게, 즐겁게 걸어가길 바라. 언제나 네 편에서 응원할게.</textarea><span class="count" id="count"></span></label>
-<fieldset><legend>카드 스타일</legend>
-<div class="sws">
-<label class="sw"><input type="radio" name="s" value="0" checked><span class="th" data-s="0">축하해</span>초록과 금빛</label>
-<label class="sw"><input type="radio" name="s" value="1"><span class="th" data-s="1">축하해</span>벚꽃 분홍</label>
-<label class="sw"><input type="radio" name="s" value="2"><span class="th" data-s="2">축하해</span>맑은 하늘</label>
-<label class="sw"><input type="radio" name="s" value="3" id="s3"><span class="th ph" id="bgTile">＋<br>사진<br>올리기</span>내 사진</label>
-</div>
-<button type="button" class="chg" id="bgChg" hidden>배경 사진 바꾸기</button>
-<input type="file" id="bgPic" accept="image/*,.heic,.heif,.avif,.svg,.bmp" hidden>
+<fieldset><legend>사진 넣기 (구글 드라이브)</legend>
+<p class="note">구글 드라이브에서 사진이 든 폴더(또는 사진)를 <b>'링크가 있는 모든 사용자'</b>로 공유한 다음, 사진마다 '공유 → 링크 복사'로 주소를 가져와 붙여 넣으세요. 여러 개를 한꺼번에 붙여 넣어도 돼요. 이렇게 넣은 사진은 링크를 받은 사람에게도 보여요.</p>
+<div class="gd"><input type="text" id="gurl" inputmode="url" autocomplete="off" placeholder="https://drive.google.com/file/d/..." aria-label="구글 드라이브 사진 링크"><button type="button" class="btn main" id="gadd">추가</button></div>
+<p class="note" id="perr" hidden role="status"></p>
+<div class="pics" id="lib"></div>
 </fieldset>
-<fieldset><legend>선물상자를 열면 나오는 그림</legend>
-<div class="pics" id="pics"></div>
-</fieldset>
-<p class="note" id="perr" hidden></p>
-<p class="note" id="warn" hidden>올린 사진은 이 기기 브라우저에만 있어서 '카드 크게 보기'에서만 보여요. 링크를 받은 사람에게는 '내 사진' 스타일 대신 '초록과 금빛'으로, 상자 속 사진 대신 그림 없이 보여요.</p>
+<fieldset><legend>카드 스타일</legend><div class="sws" id="sws"></div></fieldset>
+<fieldset><legend>선물상자를 열면 나오는 그림</legend><div class="pics" id="pics"></div></fieldset>
+<p class="note" id="warn" hidden>'이 기기' 사진은 이 기기에서만 보여요. 링크를 받은 사람에게는 그 사진 대신 '초록과 금빛' 스타일, 그림 없음으로 보여요. 받는 사람도 보게 하려면 구글 드라이브 링크로 넣어 주세요.</p>
 <fieldset><legend>음악 (약 15초, 선물상자를 열 때 재생)</legend>
 <div class="seg">
 <label><input type="radio" name="u" value="0"><span>없음</span></label>
@@ -123,7 +118,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}
 #card::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 22%,rgba(255,220,150,.16) 0 3%,transparent 9%),radial-gradient(circle at 86% 16%,rgba(255,220,150,.14) 0 2.5%,transparent 8%),radial-gradient(circle at 80% 72%,rgba(255,200,120,.1) 0 4%,transparent 11%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.4));animation:drift 14s ease-in-out infinite alternate}
 #card[data-s="2"]::before{background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.5) 0 4%,transparent 10%),radial-gradient(circle at 82% 30%,rgba(255,255,255,.35) 0 5%,transparent 12%)}
 @keyframes drift{to{transform:translate3d(0,-14px,0) scale(1.04)}}
-.scene{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,26px);padding:max(64px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));text-align:center}
+.scene{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,26px);padding:max(64px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom));text-align:center}
 .close{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:4;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
 .cap{width:clamp(48px,12vw,66px);color:var(--t2);filter:drop-shadow(0 0 12px var(--glow));animation:up .8s .2s both}
 .ttl{font:400 clamp(66px,19vw,150px)/1.02 var(--pen);filter:drop-shadow(0 0 22px var(--glow))}
@@ -153,8 +148,12 @@ fieldset{border:0;padding:0;display:grid;gap:10px}
 .ill{width:min(62vw,250px);margin:0 auto 22px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35)) drop-shadow(0 0 30px var(--glow));animation:pop2 .9s cubic-bezier(.2,1.5,.4,1) both}
 .ill svg{display:block;width:100%}
 @keyframes pop2{from{opacity:0;transform:scale(.3) rotate(-12deg)}}
-.photo{width:min(80%,340px);margin:0 auto 28px;padding:10px 10px 36px;background:#fff;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 60px var(--glow);transform:rotate(-3deg);animation:open .8s both}
-.photo img{display:block;width:100%;max-height:52svh;object-fit:cover;border-radius:2px}
+.frame{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(90vw,760px);max-height:76svh;width:auto;height:auto;padding:clamp(8px,2.2vw,14px);background:linear-gradient(135deg,#f6e3a1,#b8832a 40%,#f3d680 65%,#8a5a1c);border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 90px rgba(255,190,90,.3);filter:brightness(.8);animation:fin 1.4s both}
+@keyframes fin{from{opacity:0}}
+#card.ph .ttl{filter:drop-shadow(0 3px 6px rgba(0,0,0,.8)) drop-shadow(0 0 22px var(--glow))}
+#card.ph .to,#card.ph .hint{text-shadow:0 2px 8px rgba(0,0,0,.85)}
+.photo{display:block;width:fit-content;max-width:min(88vw,420px);margin:0 auto 28px;padding:10px 10px 36px;background:#fff;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 60px var(--glow);transform:rotate(-3deg);animation:open .8s both}
+.photo img{display:block;max-width:100%;max-height:56svh;width:auto;height:auto;border-radius:2px}
 .paper .who{font-size:1.25em;color:var(--who)}
 .paper .by{text-align:right;margin:0}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px;animation:up .7s 2.4s both}
@@ -162,6 +161,7 @@ fieldset{border:0;padding:0;display:grid;gap:10px}
 </style>
 <section id="card" hidden></section>
 <template id="tpl">
+<img class="frame" hidden alt="">
 <div class="scene">
 <svg class="cap" viewBox="0 0 64 48" fill="currentColor" aria-hidden="true"><path d="M32 2 2 16l30 14 30-14z"/><path d="M14 23v10c0 5 8 9 18 9s18-4 18-9V23L32 31z" opacity=".85"/><path d="M55 18v15" stroke="currentColor" stroke-width="2.4" fill="none"/><circle cx="55" cy="35" r="3"/></svg>
 <h2 class="ttl" aria-label="졸업 축하해"><span class="w"><i style="--d:0">졸</i><i style="--d:1">업</i></span> <span class="w"><i style="--d:2">축</i><i style="--d:3">하</i><i style="--d:4">해</i></span></h2>
@@ -190,7 +190,6 @@ const TH=[
  {fw:['#ffd1e3','#ff8fb8','#fff4f8','#ffc46b','#d9a6ff'],cf:['#ffc0d6','#ff9fc2','#fff0f5','#ffd6e5','#f7a8c8'],gd:['#fff0f6','#ffc6dc','#ffe7a0'],add:1,petal:1},
  {fw:['#ff5d5d','#ffb800','#2fbf71','#3b7dff','#ff6fc1','#8b5cf6'],cf:['#ff5d5d','#ffb800','#2fbf71','#3b7dff','#ff6fc1','#ffffff'],gd:['#fff3b0','#ffd93d','#ffffff'],add:0}
 ];
-TH[3]=TH[0];
 /* 상자를 열면 나오는 그림 (직접 그린 SVG) */
 const svgOf=b=>'<svg viewBox="0 0 200 200" aria-hidden="true">'+b+'</svg>';
 const sp=(x,y,r,c='#ffe7a0')=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${c}"/>`;
@@ -272,24 +271,27 @@ function dec(h){let s='';
     while(i<b.length){if(b[i]==='0'){s+=String.fromCharCode(parseInt(b.substr(i+1,7),2));i+=8}else if(b[i+1]==='0'){s+=String.fromCharCode(0xAC00+parseInt(b.substr(i+2,14),2));i+=16}else{s+=String.fromCharCode(parseInt(b.substr(i+2,16),2));i+=18}}}
   else if(h.startsWith('gc-')){let v=0,bits=0;for(const c of h.slice(3)){const n=AL.indexOf(c);if(n<0)return null;v=(v<<5)|n;bits+=5;if(bits>=16){s+=String.fromCharCode((v>>>(bits-16))&65535);bits-=16;v&=(1<<bits)-1}}}
   else return null;
-  const a=s.split(SEP);if(a.length<6)return null;return{t:a[0],m:a[1],f:a[2],s:Math.min(2,+a[3]||0),u:Math.min(3,+a[4]||0),b:a[5]==='1',g:Math.min(5,+a[6]||0)}}
+  const a=s.split(SEP),ID=/^[\w-]{20,}$/;if(a.length<6)return null;return{t:a[0],m:a[1],f:a[2],s:ID.test(a[3])?a[3]:Math.min(2,+a[3]||0),u:Math.min(3,+a[4]||0),b:a[5]==='1',g:ID.test(a[6]||'')?a[6]:Math.min(5,+a[6]||0)}}
 
 /* ---------- 카드 화면 ---------- */
-function showCard(d,mode,loc={}){
-  card.style.removeProperty('--bg');
-  if(d.s===3){if(loc.bg)card.style.setProperty('--bg','linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.55)),url("'+loc.bg+'") center/cover no-repeat');else d.s=0}
-  th=TH[d.s];opened=false;card.dataset.s=d.s;card.replaceChildren($('tpl').content.cloneNode(true));
+/* 드라이브 사진 주소: 여러 방식 × 리퍼러 유무를 차례로 시도 */
+const DV=[id=>'https://drive.google.com/thumbnail?id='+id+'&sz=w1600',id=>'https://lh3.googleusercontent.com/d/'+id+'=w1600',id=>'https://drive.usercontent.google.com/download?id='+id+'&export=view'];
+const tries=id=>DV.flatMap(f=>[[f(id),'no-referrer'],[f(id),'']]);
+function setImg(img,p,fail){const list=p.id?tries(p.id):[[p.u,'']];let i=0;const go=()=>{img.referrerPolicy=list[i][1];img.src=list[i][0]};img.onerror=()=>{if(++i<list.length)go();else fail()};go()}
+const asPhoto=x=>x&&typeof x==='object'?x:typeof x==='string'&&x.length>=20?{id:x}:null;
+function showCard(d,mode){
+  const bg=asPhoto(d.s),pic=asPhoto(d.g),si=bg?0:Math.min(2,+d.s||0),gi=pic?0:+d.g||0;
+  th=TH[si];opened=false;card.dataset.s=si;card.classList.toggle('ph',!!bg);card.replaceChildren($('tpl').content.cloneNode(true));
   const q=s=>card.querySelector(s),name=d.t.trim();
   q('.to').textContent=name?name+'에게':'';q('.who').textContent=name?name+'에게':'';
   q('.body').textContent=d.m.trim();q('.by').textContent=d.f.trim()?d.f.trim()+' 드림':'';
-  const gi=+d.g||0;
-  if(loc.pic){q('.photo img').src=loc.pic;q('.photo').hidden=false}
+  if(bg){const f=q('.frame');f.hidden=false;setImg(f,bg,()=>{f.hidden=true;card.classList.remove('ph')})}
+  if(pic){q('.photo').hidden=false;setImg(q('.photo img'),pic,()=>q('.photo').hidden=true)}
   else if(ILL[gi-1]){q('.ill').innerHTML=svgOf(ILL[gi-1][1]);q('.ill').hidden=false}
   q('.hint small').textContent=d.u||d.b?'소리가 함께 나와요':'';
   const acts=q('.acts');
   if(d.u){const a=document.createElement('button');a.type='button';a.textContent='♪ 노래 다시 듣기';a.onclick=()=>play(d.u);acts.append(a)}
-  if(mode==='recv'){const a=document.createElement('button');a.type='button';a.textContent='나도 카드 만들기';a.onclick=toMaker;acts.append(a)}
-  else{const c=document.createElement('button');c.className='close';c.type='button';c.textContent='닫기';c.onclick=closeCard;card.prepend(c)}
+  if(mode!=='recv'){const c=document.createElement('button');c.className='close';c.type='button';c.textContent='닫기';c.onclick=closeCard;card.prepend(c)}
   const gift=q('.gift');
   gift.onclick=()=>{
     if(opened)return;opened=true;
@@ -302,42 +304,58 @@ function showCard(d,mode,loc={}){
   card.hidden=false;card.scrollTop=0;document.body.style.overflow='hidden';fxStop();fxStart();
 }
 function closeCard(){card.hidden=true;card.replaceChildren();document.body.style.overflow='';fxStop();hush()}
-function toMaker(){closeCard();if(location.search){try{history.replaceState(null,'',location.pathname)}catch(e){}}if(location.hash)location.hash=''}
 
 /* ---------- 만들기 화면 ---------- */
-const data=()=>({t:$('to').value,m:$('msg').value,f:$('from').value,s:+form.s.value,u:+form.u.value,b:$('bell').checked,g:form.g.value});
+const data=()=>({t:$('to').value,m:$('msg').value,f:$('from').value,s:form.s.value,u:+form.u.value,b:$('bell').checked,g:form.g.value});
 const isP=g=>/^p/.test(g);
-const forLink=d=>({...d,s:d.s===3?0:d.s,g:isP(d.g)?0:+d.g});
-const sync=()=>{$('warn').hidden=!(form.s.value==='3'||isP(form.g.value))};
+const photoOf=v=>pics[+v.slice(1)]||{};
+const forLink=d=>{const l=v=>isP(v)?photoOf(v).d||0:+v;return{...d,s:l(d.s),g:l(d.g)}};
+const forView=d=>{const l=v=>isP(v)?{u:photoOf(v).u,id:photoOf(v).d}:+v;return{...d,s:l(d.s),g:l(d.g)}};
+const sync=()=>{const loc=v=>isP(v)&&!photoOf(v).d;$('warn').hidden=!(loc(form.s.value)||loc(form.g.value))};
 const cnt=()=>$('count').textContent=$('msg').value.length+' / 300';
 let made='';
 form.addEventListener('input',()=>{cnt();out.hidden=true;sync()});
 form.addEventListener('change',sync);
-$('preview').onclick=()=>{const d=data();showCard(d,'preview',{bg:bgPhoto,pic:isP(d.g)?pics[+d.g.slice(1)]:''})};
+$('preview').onclick=()=>showCard(forView(data()),'preview');
 
-/* ---------- 사진 (이 기기 안에서만 사용) ---------- */
-let bgPhoto='',pics=[];
+/* ---------- 사진: 구글 드라이브(받는 사람도 보임) + 이 기기(미리 보기만) ---------- */
+let pics=[];
 const ACC='image/*,.heic,.heif,.avif,.svg,.bmp',perr=$('perr'),err=m=>{perr.textContent=m;perr.hidden=!m};
+const libEl=$('lib'),swsEl=$('sws'),picsEl=$('pics'),gurl=$('gurl'),gadd=$('gadd');
 function load(file){return new Promise((ok,no)=>{
   if(!file||!(/^image\//.test(file.type)||/\.(heic|heif|avif|svg|bmp|ico|tiff?|webp|jpe?g|png|gif)$/i.test(file.name)))return no('그림 파일만 올릴 수 있어요.');
   const url=URL.createObjectURL(file),im=new Image();
   im.onload=()=>ok(url);im.onerror=()=>{URL.revokeObjectURL(url);no('"'+file.name+'"은(는) 이 브라우저에서 열리지 않는 형식이에요. JPG나 PNG로 바꿔 올려 주세요.')};im.src=url;
 })}
-/* 카드 스타일 '내 사진' */
-const s3=$('s3'),bgTile=$('bgTile'),bgPic=$('bgPic'),bgChg=$('bgChg');
-s3.addEventListener('click',e=>{if(!bgPhoto){e.preventDefault();bgPic.click()}});
-s3.addEventListener('change',()=>{if(!bgPhoto){form.s.value='0';bgPic.click()}});
-bgChg.onclick=()=>bgPic.click();
-bgPic.addEventListener('change',async()=>{const f=bgPic.files[0];bgPic.value='';if(!f)return;
-  try{const u=await load(f);if(bgPhoto)URL.revokeObjectURL(bgPhoto);bgPhoto=u;bgTile.style.backgroundImage='url("'+u+'")';bgTile.classList.add('has');s3.checked=true;bgChg.hidden=false;err('');out.hidden=true;sync()}catch(m){err(m)}});
-/* 상자 속 그림: 그린 그림 + 올린 사진 여러 장 */
-const picsEl=$('pics');
-function renderPics(sel){
+function probe(id){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok({u:im.src,r:im.referrerPolicy});setImg(im,{id},no)})}
+const ids=t=>[...new Set([...t.matchAll(/(?:\/d\/|[?&]id=)([\w-]{20,})/g)].map(m=>m[1]))];
+gurl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gadd.click()}});
+gadd.onclick=async()=>{
+  const t=gurl.value.trim(),list=ids(t);if(!t)return gurl.focus();
+  if(framed)return err('Claude 화면 안에서는 보안 규칙 때문에 바깥 사진이 뜨지 않아요. 깃허브 주소(github.io)에서 열어 사진을 넣어 주세요.');
+  if(!list.length)return err(/\/folders\//.test(t)?'폴더 링크 말고, 폴더 안 사진마다 \'공유 → 링크 복사\'로 가져온 주소를 붙여 넣어 주세요.':'구글 드라이브 사진 링크가 아니에요. 사진에서 \'공유 → 링크 복사\'로 가져온 주소를 붙여 넣어 주세요.');
+  gadd.disabled=true;err('사진을 불러오는 중이에요…');let bad=0,last='';
+  for(const id of list){if(pics.some(p=>p.d===id))continue;try{pics.push({...await probe(id),d:id});last='p'+(pics.length-1)}catch(e){bad++}}
+  gadd.disabled=false;if(!bad)gurl.value='';
+  err(bad?bad+'장을 불러오지 못했어요. 드라이브에서 사진을 열고 [공유]를 누른 뒤, 아래쪽 \'일반 액세스\'를 \'제한됨\'에서 \'링크가 있는 모든 사용자\'로 바꿔 주세요. 사람별 뷰어·편집자 설정과는 상관없어요. 학교·회사 구글 계정은 바깥 공유가 막혀 있을 수 있어서, 그럴 땐 개인 구글 계정 드라이브를 써 주세요.':'');out.hidden=true;render(null,last);
+};
+async function addFiles(files){let last='',bad='';
+  for(const f of files){try{pics.push({u:await load(f),d:''});last='p'+(pics.length-1)}catch(m){bad=m}}
+  err(bad);out.hidden=true;render(null,last);
+}
+const img=p=>'<img src="'+p.u+'" alt=""'+(p.r?' referrerpolicy="'+p.r+'"':'')+'>';
+const STY=[['초록과 금빛'],['벚꽃 분홍'],['맑은 하늘']];
+function render(sv,gv){
+  sv=sv||(form.s&&form.s.value)||'0';gv=gv||(form.g&&form.g.value)||'1';
   const t=(v,inner,name,x='')=>'<label class="pk"><input type="radio" name="g" value="'+v+'" aria-label="'+name+'"><span class="th">'+inner+'</span><small>'+name+'</small>'+x+'</label>';
-  picsEl.innerHTML=t(0,'없음','그림 없음')+ILL.map((x,i)=>t(i+1,svgOf(x[1]),x[0])).join('')
-    +pics.map((u,i)=>t('p'+i,'<img src="'+u+'" alt="">','내 사진 '+(i+1),'<button type="button" class="x" data-i="'+i+'" aria-label="내 사진 '+(i+1)+' 빼기">×</button>')).join('')
-    +'<label class="pk add" id="add"><input type="file" id="addPic" accept="'+ACC+'" multiple aria-label="사진 추가"><span class="th">＋<br>사진<br>추가</span><small>여러 장 가능</small></label>';
-  (form.querySelector('input[name=g][value="'+sel+'"]')||form.querySelector('input[name=g][value="1"]')).checked=true;
+  libEl.innerHTML=pics.length?pics.map((p,i)=>'<div class="pk"><span class="th">'+img(p)+'</span><small>사진 '+(i+1)+' · '+(p.d?'드라이브':'이 기기')+'</small><button type="button" class="x" data-i="'+i+'" aria-label="사진 '+(i+1)+' 빼기">×</button></div>').join('')
+    +'<label class="pk add" id="add"><input type="file" id="addPic" accept="'+ACC+'" multiple aria-label="이 기기에서 사진 올리기"><span class="th">＋<br>이 기기<br>사진</span><small>미리 보기용</small></label>'
+    :'<label class="pk add" id="add"><input type="file" id="addPic" accept="'+ACC+'" multiple aria-label="이 기기에서 사진 올리기"><span class="th">＋<br>이 기기<br>사진</span><small>미리 보기용</small></label>';
+  swsEl.innerHTML=STY.map((n,i)=>'<label class="sw"><input type="radio" name="s" value="'+i+'"><span class="th" data-s="'+i+'">축하해</span>'+n[0]+'</label>').join('')
+    +pics.map((p,i)=>'<label class="sw"><input type="radio" name="s" value="p'+i+'"><span class="th pp">'+img(p)+'</span>사진 '+(i+1)+'</label>').join('');
+  picsEl.innerHTML=t(0,'없음','그림 없음')+ILL.map((x,i)=>t(i+1,svgOf(x[1]),x[0])).join('')+pics.map((p,i)=>t('p'+i,img(p),'사진 '+(i+1))).join('');
+  (form.querySelector('input[name=s][value="'+sv+'"]')||form.querySelector('input[name=s][value="0"]')).checked=true;
+  (form.querySelector('input[name=g][value="'+gv+'"]')||form.querySelector('input[name=g][value="1"]')).checked=true;
   const add=$('add');
   ['dragenter','dragover'].forEach(k=>add.addEventListener(k,e=>{e.preventDefault();add.classList.add('on')}));
   ['dragleave','drop'].forEach(k=>add.addEventListener(k,()=>add.classList.remove('on')));
@@ -345,13 +363,10 @@ function renderPics(sel){
   $('addPic').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';addFiles(fs)});
   sync();
 }
-async function addFiles(files){let last='',bad='';
-  for(const f of files){try{pics.push(await load(f));last='p'+(pics.length-1)}catch(m){bad=m}}
-  err(bad);out.hidden=true;renderPics(last||form.g.value);
-}
-picsEl.addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;e.preventDefault();
-  const i=+b.dataset.i,cur=form.g.value,j=isP(cur)?+cur.slice(1):-1;URL.revokeObjectURL(pics[i]);pics.splice(i,1);
-  renderPics(j===i?'1':j>i?'p'+(j-1):cur);out.hidden=true});
+libEl.addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;
+  const i=+b.dataset.i,fix=v=>{if(!isP(v))return v;const j=+v.slice(1);return j===i?'':j>i?'p'+(j-1):v};
+  const sv=fix(form.s.value),gv=fix(form.g.value);if(!pics[i].d)URL.revokeObjectURL(pics[i].u);pics.splice(i,1);
+  render(sv||'0',gv||'1');out.hidden=true});
 form.addEventListener('submit',e=>{
   e.preventDefault();const d=data();
   if(!d.m.trim()){$('msg').focus();return}
@@ -384,9 +399,9 @@ function jsonp(host,url){return new Promise((ok,no)=>{
 const shorten=url=>jsonp('https://is.gd',url).catch(()=>jsonp('https://v.gd',url));
 
 /* ---------- 받는 사람 화면 ---------- */
-function route(){const h=new URLSearchParams(location.search).get('c')||location.hash.slice(1),d=h&&h!==made?dec(h):null;if(d)showCard(d,'recv');else if(!h)closeCard()}
+function route(){const h=new URLSearchParams(location.search).get('c')||location.hash.slice(1),d=h&&h!==made?dec(h):null;$('maker').hidden=!!d;if(d)showCard(d,'recv');else if(!h)closeCard()}
 addEventListener('hashchange',route);
-cnt();renderPics('1');route();
+cnt();render('0','1');route();
 }
 </script>
 </body>
